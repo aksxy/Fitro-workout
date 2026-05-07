@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user profile information and fitness stats.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "bio": { "type": "string" },
+        "streakCount": { "type": "number", "description": "Consecutive days of activity" },
+        "consistencyScore": { "type": "number", "description": "Calculated score based on activity frequency" },
+        "lastWorkoutDate": { "type": "string", "format": "date-time" },
+        "friends": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email"]
+    },
+    "Workout": {
+      "title": "Workout Log",
+      "description": "Records of individual fitness activities.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["Running", "Cycling", "Weightlifting", "Yoga", "Swimming", "Other"] },
+        "duration": { "type": "number", "description": "Duration in minutes" },
+        "intensity": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "notes": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "duration", "timestamp"]
+    },
+    "Group": {
+      "title": "Fitness Group",
+      "description": "A community of users working out together.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "members": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "creatorId", "members"]
+    },
+    "GroupMessage": {
+      "title": "Group Chat Message",
+      "description": "Messages sent within a fitness group.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "senderId", "text", "timestamp"]
+    },
+    "WorkoutPlan": {
+      "title": "Workout Plan",
+      "description": "A customized collection of exercises for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "createdAt"]
+    },
+    "PlanExercise": {
+      "title": "Exercise in Plan",
+      "description": "Specific goal for an exercise within a plan.",
+      "type": "object",
+      "properties": {
+        "exerciseId": { "type": "string" },
+        "name": { "type": "string" },
+        "gifUrl": { "type": "string" },
+        "sets": { "type": "number" },
+        "reps": { "type": "string" },
+        "weight": { "type": "string" },
+        "notes": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["exerciseId", "name", "sets", "reps", "order"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/workouts/{workoutId}": {
+      "schema": "Workout",
+      "description": "Individual workout logs"
+    },
+    "/groups/{groupId}": {
+      "schema": "Group",
+      "description": "Fitness community groups"
+    },
+    "/groups/{groupId}/messages/{messageId}": {
+      "schema": "GroupMessage",
+      "description": "Chat messages for a group"
+    },
+    "/workoutPlans/{planId}": {
+      "schema": "WorkoutPlan",
+      "description": "User workout plans"
+    },
+    "/workoutPlans/{planId}/exercises/{exerciseId}": {
+      "schema": "PlanExercise",
+      "description": "Exercises within a workout plan"
+    }
+  }
+}
